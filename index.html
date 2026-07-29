@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK海力士：周期股，还是正在蜕变的成长股？——一份辩证式深度研报</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --navy:#0e2a47; --navy2:#163a5f; --gold:#b98a1d; --paper:#f8f6f1; --ink:#1c2733;
+    --red:#b03a2e; --green:#1e7d4f; --grey:#6b7683; --line:#ddd6c9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.85;font-size:16px}
+  h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC","STSong",serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+  /* Cover */
+  .cover{background:linear-gradient(160deg,#0b2038 0%,#123456 60%,#1a4a73 100%);color:#f3ede0;padding:64px 0 46px;border-bottom:5px solid var(--gold)}
+  .cover .kicker{letter-spacing:.35em;font-size:12px;color:#c9b98a;text-transform:uppercase;margin-bottom:18px}
+  .cover h1{font-size:34px;line-height:1.4;font-weight:700}
+  .cover .sub{font-size:17px;color:#d8d2c2;margin-top:14px}
+  .cover .meta{margin-top:26px;font-size:13px;color:#a9b4c0;display:flex;flex-wrap:wrap;gap:8px 26px}
+  .cover .warn{margin-top:22px;font-size:12.5px;color:#8fa0b0;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:-1px 0 0}
+  .kpi{background:#fff;padding:16px 14px}
+  .kpi .v{font-size:21px;font-weight:700;color:var(--navy);font-family:"Noto Serif SC",serif}
+  .kpi .l{font-size:12px;color:var(--grey);margin-top:2px}
+  .kpi .d{font-size:11.5px;margin-top:4px}
+  .up{color:var(--red)} .down{color:var(--green)}
+
+  section{padding:44px 0 8px}
+  .secno{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+  h2{font-size:25px;color:var(--navy);margin:6px 0 18px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
+  h3{font-size:18.5px;color:var(--navy2);margin:26px 0 10px}
+  p{margin:12px 0}
+  .lead{font-size:17.5px;color:#2a3948}
+  .src{font-size:12px;color:var(--grey)}
+  sup.tag{font-size:11px;color:var(--gold);font-weight:700;white-space:nowrap}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:16px 0}
+  .chart{width:100%;height:400px}
+  .chart-note{font-size:12.5px;color:var(--grey);margin-top:6px}
+
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin:14px 0}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:13.5px}
+  td{border-bottom:1px solid #ece7db;padding:9px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#fbf9f4}
+  .badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;font-weight:700;white-space:nowrap}
+  .b-strong{background:#e8f3ec;color:var(--green);border:1px solid #bcd9c6}
+  .b-mid{background:#fdf3e0;color:#9a6b0f;border:1px solid #ecd9a8}
+  .b-weak{background:#fbeae7;color:var(--red);border:1px solid #ecc4be}
+
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.vs{grid-template-columns:1fr}}
+  .col-bull{border-top:4px solid var(--green)}
+  .col-bear{border-top:4px solid var(--red)}
+  .col-bull h3{color:var(--green);margin-top:0}
+  .col-bear h3{color:var(--red);margin-top:0}
+
+  .scn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+  .scn .card h4{font-size:16.5px;color:var(--navy)}
+  .prob{font-size:26px;font-family:"Noto Serif SC",serif;color:var(--gold);font-weight:700}
+  ul.tight li{margin:7px 0 7px 18px;font-size:14.5px}
+  ol.tight li{margin:7px 0 7px 18px;font-size:14.5px}
+
+  blockquote{border-left:4px solid var(--gold);background:#fff;padding:14px 18px;margin:16px 0;color:#3a4a5a;font-size:15px}
+  .keybox{background:var(--navy);color:#eef;padding:22px 26px;border-radius:6px;margin:18px 0}
+  .keybox h3{color:#f0d9a0;margin-top:0}
+  .keybox p,.keybox li{color:#dfe6ee}
+  .keybox ul li{margin:7px 0 7px 18px;font-size:14.5px}
+  mark{background:#fff2c2;padding:0 3px}
+
+  .toc{columns:2;font-size:14.5px}
+  .toc a{color:var(--navy2);text-decoration:none}
+  .toc a:hover{color:var(--gold)}
+  @media(max-width:640px){.toc{columns:1}.cover h1{font-size:26px}}
+
+  footer{margin-top:56px;background:#0b2038;color:#9fb0bf;padding:30px 0;font-size:12.5px}
+  footer a{color:#c9b98a}
+  .disc{background:#fff;border:1px dashed var(--gold);padding:16px 20px;font-size:13px;color:#5a6673;margin:18px 0}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="wrap">
+    <div class="kicker">深度研报 · 半导体 · 存储行业</div>
+    <h1>SK海力士：周期股，还是正在蜕变的成长股？</h1>
+    <div class="sub">HBM 超级周期下的"周期性之辩"——不预设结论，只检验证据</div>
+    <div class="meta">
+      <span>标的：SK hynix（KRX: 000660 / NASDAQ: SKHY）</span>
+      <span>报告日期：2026年7月29日</span>
+      <span>数据截至：2026年7月28日收盘及7月29日公司Q2财报</span>
+    </div>
+    <div class="warn">本报告由 AI 研究助手基于公开信息撰写，全部关键数据均标注来源；本报告不构成任何投资建议。文中"判断"部分为分析者观点，均已给出可证伪的检验标准。撰写时点恰为 SK海力士 2026年Q2 财报发布日（7月29日上午9时 KST），盘中市场反应尚不充分。</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpis" style="margin-top:22px">
+    <div class="kpi"><div class="v">79.3万亿₩</div><div class="l">2026Q2 营收（7/29 刚发布）</div><div class="d up">同比 +257% / 环比 +51%</div></div>
+    <div class="kpi"><div class="v">76%</div><div class="l">2026Q2 营业利润率</div><div class="d up">营业利润 60.5万亿₩，同比 +557%</div></div>
+    <div class="kpi"><div class="v">~58%</div><div class="l">HBM 市占率（2026Q1，收入口径）</div><div class="d">Counterpoint 数据，全球第一</div></div>
+    <div class="kpi"><div class="v">3.3x</div><div class="l">远期市盈率（Yahoo，7/28）</div><div class="d">市场仍按"周期股"定价</div></div>
+    <div class="kpi"><div class="v">-50%</div><div class="l">股价自6月高点回撤</div><div class="d down">2,987,000 → 1,481,000 ₩</div></div>
+    <div class="kpi"><div class="v">69.4万亿₩</div><div class="l">净现金（2026Q2末）</div><div class="d">六年来首次转净现金后持续增厚</div></div>
+  </div>
+
+  <section>
+    <div class="card toc">
+      <b>目录</b><br>
+      <a href="#s1">一、执行摘要：三层结论</a><br>
+      <a href="#s2">二、背景：海力士此刻站在哪里</a><br>
+      <a href="#s3">三、判别框架：什么算"周期股"，什么算"成长股"</a><br>
+      <a href="#s4">四、正方证据：周期性正在结构性减弱？</a><br>
+      <a href="#s5">五、反方证据：周期远未死亡</a><br>
+      <a href="#s6">六、辩证综合：把"周期性"拆成三层</a><br>
+      <a href="#s7">七、情景推演（2026H2–2028）</a><br>
+      <a href="#s8">八、观测清单：让时间给出答案</a><br>
+      <a href="#s9">九、估值附录：市场正在如何给它定价</a><br>
+      <a href="#s10">十、数据来源、方法论与免责声明</a>
+    </div>
+  </section>
+
+  <section id="s1">
+    <div class="secno">SECTION 01</div>
+    <h2>执行摘要：三层结论</h2>
+    <p class="lead">"海力士是周期股还是成长股"是一个假二元问题。把证据摆上桌之后，更准确的问法是：<b>它的周期性被结构性因素缓冲了多少？市场愿意为这种缓冲支付成长股的估值吗？</b>我们的结论分三层：</p>
+    <ol class="tight">
+      <li><b>基本面层面——周期性"振幅"在收窄，证据强度为"中偏强"，但远未消失。</b>三家寡头格局、长约（LTA）、HBM 技术壁垒、创纪录的净现金，确实构成了历次周期中从未有过的下行缓冲。但 2026 上半年的利润爆发仍主要由<b>价格</b>驱动（Q1 DRAM 均价环比 +60%），而"价格驱动"正是周期股最古老的胎记。<sup class="tag">[证据]</sup></li>
+      <li><b>需求层面——需求结构发生了真实迁移，但只是把周期绑定到了一个新变量上。</b>需求的锚从"千万级消费者的手机/PC换机"换成了"几十家科技巨头的 AI 资本开支"。这提高了可见度（订单签到 2027 年），却未必降低波动——历史上超大客户集中采购后的"突然停买"恰恰是 2019 年崩盘的直接导火索。<sup class="tag">[证据]</sup></li>
+      <li><b>市场定价层面——"蜕变"尚未发生，股价仍以周期股逻辑交易。</b>在 Q2 交出 76% 营业利润率的当天，股价较 6 月高点已回撤约 50%，远期 P/E 仅约 3.3 倍。市场正在用行动投票：<mark>它拒绝为"这次不一样"付费</mark>。这既是否定蜕变的证据，也构成辩证的另一面——如果结构性变化在未来一个下行期被证实，重估空间同样巨大。<sup class="tag">[证据]</sup></li>
+    </ol>
+    <div class="keybox">
+      <h3>我们的总判断（可证伪）</h3>
+      <p>海力士目前是一只<b>"周期性被结构性缓冲、但尚未完成成长股蜕变"的公司</b>。宣布"蜕变完成"的证据不足；断言"周期照旧"也忽视了真实的结构性变化。判定权交给下一次下行期：<b>若 2027–2028 年出现行业性价格回落时，其营业利润底部仍显著为正且高于 2019/2023 年谷底形态，且 HBM 份额守在 45% 以上、LTA 履约正常——则"周期性减弱"被证实，成长股重估成立；反之，若再度出现季度性亏损，则证明它只是这轮周期里涨得最高的那只周期股。</b></p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="secno">SECTION 02</div>
+    <h2>背景：海力士此刻站在哪里</h2>
+    <h3>2.1 一份"炸裂"的财报——恰好发布于本报告写作当天</h3>
+    <p>2026年7月29日（今日）上午，SK海力士发布 2026Q2 业绩：营收 <b>79.32 万亿韩元</b>（同比 +257%，环比 +51%），营业利润 <b>60.54 万亿韩元</b>（营业利润率 <b>76%</b>），净利润 93.9 万亿韩元（含汇兑及投资资产估值收益等非经营项目）。上半年累计营收 131.9 万亿韩元，首次半年破百亿韩元级。现金及等价物 88 万亿韩元，净现金扩大至 69.4 万亿韩元。<sup class="tag">[公司财报新闻稿，2026-07-29]</sup></p>
+    <p>但一个细节同样重要：此前 14 家券商的一致预期是营收 84.1 万亿、营业利润 64.1 万亿韩元——<b>实际值略低于已被推到极致的预期</b>。财报发布前一个月，股价已从高点回撤超 30%。<sup class="tag">[Yonhap Infomax 一致预期，via TradingKey 2026-07-27]</sup></p>
+
+    <div class="card">
+      <div id="c2" class="chart"></div>
+      <div class="chart-note">图1：单季营收与营业利润率（2025Q1–2026Q2）。六个季度内营收放大 4.5 倍、利润率从 42% 抬到 76%。数据来源：SK hynix 各季度财报新闻稿（K-IFRS 初步值）。</div>
+    </div>
+
+    <h3>2.2 它是怎么走到这一步的：HBM 卡位战</h3>
+    <p>海力士的爆发核心是 HBM（高带宽内存）——AI 加速器的关键瓶颈部件。关键事实链：</p>
+    <ul class="tight">
+      <li><b>份额：</b>2025Q2 HBM 出货量份额 62%、Q3 收入份额 57%，全球第一；2026Q1 收入份额约 58%，三星与美光各约 21%。<sup class="tag">[Counterpoint，经 SK hynix Newsroom 及 24/7 Wall St. 转引]</sup></li>
+      <li><b>客户绑定：</b>2025 年英伟达一家贡献其约 24% 的收入，美国市场合计占 68.9%。<sup class="tag">[公司年度事业报告，经 AJP/Korea Herald 报道，2026-03]</sup></li>
+      <li><b>下一代卡位：</b>HBM4 已于 2026Q2 开始批量供货；第三方估计英伟达 Vera Rubin 平台的 HBM4 份额约 55%–70% 归海力士（UBS 估计约 70%，TrendForce 口径约 55%），三星约 25–30%，美光未进入该平台首发。<sup class="tag">[UBS/TrendForce/韩媒，多方口径不一，此处并列呈现]</sup></li>
+      <li><b>长约：</b>公司在今日财报中首次明确"已与约 10 家核心客户签订多年期 LTA"。<sup class="tag">[公司 2Q26 财报新闻稿]</sup></li>
+    </ul>
+
+    <div class="card">
+      <div id="c1" class="chart"></div>
+      <div class="chart-note">图2：年度营收与营业利润（万亿韩元，2018–2025，及 2026 上半年）。注意 2019 年营业利润 -87%、2023 年营业亏损 7.7 万亿——这是"周期股"标签的来源；而 2026 仅半年即超过 2025 全年。数据来源：公司历年财报（2018–2021 经公司新闻稿核实；2022–2025 经 Yahoo Finance 财务报表与公司披露交叉核实）。</div>
+    </div>
+
+    <h3>2.3 但股价讲了另一个故事</h3>
+    <div class="card">
+      <div id="c3" class="chart"></div>
+      <div class="chart-note">图3：近一年股价（韩元，周线）+ 最近5个交易日（日线）。约 11 个月上涨近 11 倍后，5 周内回撤约 50%——<b>这本身就是典型的周期股价格行为</b>。数据来源：Yahoo Finance（000660.KS），截至 2026-07-29 盘中。</div>
+    </div>
+    <p>值得记录的实时背景：本轮回撤发生在基本面持续创纪录的窗口期。触发因素包括：对 AI 资本开支可持续性的公开质疑（Franklin Templeton 7 月中旬直接引用"投资中最危险的四个字：这次不一样"警示存储股）、其纳斯达克 ADR（SKHY）7 月上市后一度"破发"、以及美光单日蒸发约 3500 亿美元市值的行业性抛售。<sup class="tag">[cryptobriefing 2026-07-18；华尔街见闻 2026-07-27；ainvest 2026-07-09]</sup></p>
+  </section>
+
+  <section id="s3">
+    <div class="secno">SECTION 03</div>
+    <h2>判别框架：什么算"周期股"，什么算"成长股"</h2>
+    <p>在堆证据之前，先立规矩。我们用五个可检验维度界定两类资产，后文所有证据都归入这五个维度评判：</p>
+    <table>
+      <tr><th style="width:22%">维度</th><th>典型周期股特征</th><th>典型成长股特征</th></tr>
+      <tr><td><b>① 需求属性</b></td><td>需求随宏观/库存大幅波动，价格由现货边际定价</td><td>需求由长期渗透率/结构性趋势驱动，可预测性强</td></tr>
+      <tr><td><b>② 供给弹性</b></td><td>高固定成本、产能同向扩张、下行期全行业过剩</td><td>供给受技术/认证壁垒约束，难以被快速复制</td></tr>
+      <tr><td><b>③ 定价权</b></td><td>产品是商品，议价能力随行就市</td><td>产品差异化，对客户有议价与锁定能力</td></tr>
+      <tr><td><b>④ 盈利形态</b></td><td>利润大起大落，谷底可亏损</td><td>利润持续成长，谷底抬高</td></tr>
+      <tr><td><b>⑤ 估值方式</b></td><td>低 P/E 高 P/B，"顶部利润给低倍数"</td><td>高 P/E 低 PEG，市场为远期成长付费</td></tr>
+    </table>
+    <p class="src">框架为作者设定，用于组织证据；每个维度后文分别给出证据评级（强/中/弱）。</p>
+  </section>
+
+  <section id="s4">
+    <div class="secno">SECTION 04</div>
+    <h2>正方证据：周期性正在结构性减弱？</h2>
+    <p>以下每一条都先陈述证据、再标注我们的强度评级。注意：<b>评级评估的是"该证据能在多大程度上削弱周期性"，而非该公司利多程度</b>。</p>
+    <table>
+      <tr><th style="width:26%">证据</th><th>事实内容</th><th style="width:10%">强度</th></tr>
+      <tr>
+        <td><b>S1 寡头格局：玩家从 20 家收敛到 3 家</b></td>
+        <td>DRAM 行业经奇梦达（2009 破产）、尔必达（2012 破产并入美光）出清后，三星/海力士/美光合计控制超 95% 份额。博弈论上，3 家重复博弈者比 20 家更容易维持供给纪律。<sup class="tag">[chiplog.io 2026-05；uncoveralpha 2026-03]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>S2 长约（LTA）取代现货</b></td>
+        <td>海力士今日宣布与约 10 家核心客户签订多年期 LTA；美光已有 16 份 SCA、含照付不议与价格下限条款，剩余履约义务估算约 1000 亿美元。硅片行业的历史先例显示 LTA 普及可显著提升寡头行业盈利稳定性。<sup class="tag">[公司 2Q26 财报；tickeron/distilla 2026-06/07；富途转载高盛/大摩/摩通观点 2026-06]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>S3 HBM 的技术与认证壁垒</b></td>
+        <td>HBM 需 TSV 堆叠+先进封装，单位 GB 消耗约 3–4 倍于标准 DRAM 的晶圆产能；客户认证周期长（三星 12 层 HBM3E 认证耗时约 18 个月、三度失败才通过）。份额由认证时点而非扩产公告决定。海力士并与台积电合作开发 HBM4 基础裸片。<sup class="tag">[siliconanalysts 2026-06；高盛经富途 2026-06；DCD]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>S4 需求结构迁移：从消费电子到 AI 基建</b></td>
+        <td>高盛：2025 年服务器已占 DRAM 总需求约 50%，2028 年预计升至 61%；美光预测 HBM 市场从 2025 年约 350 亿美元增至 2028 年约 1000 亿美元（CAGR 约 40%）；美银估计 2026 年 HBM 市场 546 亿美元（+58%）。<sup class="tag">[高盛经富途 2026-06；Micron 指引经 blocksandfiles 2026-01；BofA 经 SK Newsroom 2026-01]</sup></td>
+        <td><span class="badge b-mid">中</span></td>
+      </tr>
+      <tr>
+        <td><b>S5 财务结构：史上最强的下行缓冲垫</b></td>
+        <td>净现金 69.4 万亿韩元且逐季增厚；2025 年注销库存股 12.2 万亿、启动分红；负债率降至 12%。即便价格回落，公司不再像 2019/2023 年那样被资产负债表逼着减产求生。<sup class="tag">[公司 2Q26/1Q26 财报；SK Inc. 简报]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>S6 订单可见度：产能预售到 2027</b></td>
+        <td>2025 年公司即宣布当年 HBM 售罄、2026 年供应基本售罄；美光称 HBM3E/HBM4 已预订到 2027 年底；三星 2026 年 HBM4 亦售罄。大摩 Joseph Moore 7 月调研称内存价格 Q3 至少再涨 25%，紧张或持续到 2028。<sup class="tag">[tweaktown 2025-03；ainvest 2026-07-09；SamMobile 2025-10；TradingKey 2026-07-27]</sup></td>
+        <td><span class="badge b-mid">中</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="s5">
+    <div class="secno">SECTION 05</div>
+    <h2>反方证据：周期远未死亡</h2>
+    <table>
+      <tr><th style="width:26%">证据</th><th>事实内容</th><th style="width:10%">强度</th></tr>
+      <tr>
+        <td><b>C1 历史：每轮顶部都穿着"结构性叙事"的外衣</b></td>
+        <td>1995–97（Windows PC）：DRAM 价格两年跌 51%+65%；2018（云+手机，"超级周期"）：2019 年 DRAM 跌约 40–60%，海力士营业利润 -87%；2021（疫情数字化）：2022–23 海力士全年营业亏损 7.7 万亿、净利率 -28%。三次叙事都"部分为真"，都没能阻止 18 个月内的崩盘。<sup class="tag">[uncoveralpha 2026-03；ax0x 2026-05；Korea Herald 2020-01；公司财报]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>C2 本轮利润仍是"价格驱动"而非"销量驱动"</b></td>
+        <td>2026Q1 公司 DRAM 均价环比 +60%、NAND 均价环比 +70%；Q2 财报自述"DRAM 与 NAND 价格均显著环比上涨"。参照系：美光同期出货量仅增 4–6% 而收入 +196%。价格涨得快、历史上跌得更快——这正是周期性的定义而非反例。<sup class="tag">[公司 1Q26 电话会经 sokatec/alphaspread；公司 2Q26 财报；富途周末阅读 2026-05-30]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>C3 全行业同向扩产，且出现"第四玩家"</b></td>
+        <td>海力士加速 M15X、龙仁一期（2027 年初洁净室）、P&T7 封装、M17、新集群、美国印第安纳厂；美光 FY26 资本开支超 250 亿美元；三星重启 P5。<b>长鑫存储（CXMT）2026 年计划新增 8.5 万片/月，增量居全球第一</b>（超三星 1.5 万、海力士 6 万、美光 3 万），2028 年产能或达全球 DRAM 供应约 17%。历史上"所有人基于同一乐观信号同时建厂"正是过剩的生成机制。<sup class="tag">[公司 2Q26 财报；foreignpolicyjournal 2026-05；SemiAnalysis 经 ZAKER 2026-06]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+      <tr>
+        <td><b>C4 AI 资本开支的可持续性未经下行检验</b></td>
+        <td>超大云厂 2026 年资本开支超 6000 亿美元、市场模型隐含 40–50% 年化增速；"物理世界没有东西能永远以 40%+ 增长"——增速从 45% 降到 20% 就足以在 18 个月内逆转存储供需。且 2018 年有先例：超大客户过度采购后曾"停买近一年"。<sup class="tag">[富途 2026-05-30；chiplog 2026-05；tickeron]</sup></td>
+        <td><span class="badge b-mid">中</span></td>
+      </tr>
+      <tr>
+        <td><b>C5 客户集中度达到危险量级</b></td>
+        <td>英伟达占其收入约 24%（2025）至 27%（2025H1）；美国市场占 68.9%。集中既带来绑定与可见度，也意味着单一客户的采购策略变化（自研 ASIC 转单、二供扶持、库存调整）可直接改写其盈利曲线。Franklin Templeton 同时警示其在韩国股指中的权重已把"存储周期性"传染给宽基投资者。<sup class="tag">[AJP 2026-03；TechSci 2025-08；cryptobriefing 2026-07-18]</sup></td>
+        <td><span class="badge b-mid">中</span></td>
+      </tr>
+      <tr>
+        <td><b>C6 HBM 竞争格局从"一强"走向"三国杀"</b></td>
+        <td>HBM4 是首个三家在爬坡起点即全部通过认证的世代，竞争问题从"谁能做"变为"谁的良率和价格更好"；三星 2026 年 1c 良率若达标可夺份额，且其 HBM4 已售罄。海力士 HBM 份额已从 2025Q2 的 62% 降至 2026Q1 约 58%。<sup class="tag">[siliconanalysts 2026-06/07；Counterpoint；aiinfra-lab 2026-05]</sup></td>
+        <td><span class="badge b-mid">中</span></td>
+      </tr>
+      <tr>
+        <td><b>C7 市场行为本身就是反方证人</b></td>
+        <td>基本面连破纪录的 5 周内股价 -50%、ADR 一度破发、beta 高达 2.03、远期 P/E 仅 3.3 倍——无论卖方如何论证"重估"，真金白银仍在按"周期顶部"定价。此外 Q2 实际值低于一致预期，"利好出尽"特征明显。<sup class="tag">[Yahoo Finance 2026-07-28；华尔街见闻 2026-07-27；TradingKey 2026-07-27]</sup></td>
+        <td><span class="badge b-strong">强</span></td>
+      </tr>
+    </table>
+    <blockquote>Franklin Templeton 分析师（2026-07-18）援引约翰·邓普顿名言直指存储股："投资中最危险的四个字是'这次不一样'。" ——值得警惕的是，这句话在 2018 与 2021 年的顶部同样适用；但也需诚实指出：<b>空头引用的"历史规律"与多头引用的"结构变化"都是真实数据，分歧在于外推方式。</b></blockquote>
+  </section>
+
+  <section id="s6">
+    <div class="secno">SECTION 06</div>
+    <h2>辩证综合：把"周期性"拆成三层</h2>
+    <p>"周期性减弱了吗？"这个问题之所以争论不休，是因为多空双方说的往往不是同一件事。拆解后逐层评判：</p>
+
+    <h3>第一层：盈利的下行保护 —— 显著增强 <span class="badge b-strong">证据较强</span></h3>
+    <p>2019 年谷底时公司 OP -87%、2023 年亏损 7.7 万亿韩元，彼时它高负债、纯现货、产品无差异。今天它手握 69 万亿净现金、约 10 份多年 LTA、HBM 认证壁垒。即便价格回落，<b>盈利底部形态大概率高于历史谷底</b>。这是对"周期性"最实质性的削弱——周期股最伤人的不是波动，而是谷底亏损对净资产和估值基准的摧毁。</p>
+
+    <h3>第二层：需求的波动性 —— 形态改变，未必降低 <span class="badge b-mid">证据中等</span></h3>
+    <p>需求锚从数亿消费者换成几十家超大客户。可见度上升（订单签到 2027），但<b>集中度风险同步上升</b>：单一客户（英伟达约四分之一收入）、单一主题（AI Capex）、单一地区（美国 69%）。它不再受"手机换机周期"摆布，却把命运更紧地绑在"AI 资本开支周期"这一个变量上。这是<b>周期的换锚，不是周期的消失</b>。值得强调：AI 需求本身从未经历过一次完整的下行检验。</p>
+
+    <h3>第三层：市场给予的估值身份 —— 仍未蜕变 <span class="badge b-weak">蜕变未发生</span></h3>
+    <p>成长股身份最终由市场定价确认。当前：远期 P/E 约 3.3x、PEG 0.37、股价 5 周 -50%——市场不仅在按周期股定价，而且在按"周期顶部"定价（顶部利润只配个位数 P/E，这是周期股估值的铁律）。辩证地看：<b>这既是"蜕变未被认可"的证据，也意味着一旦第一、二层在未来下行期被证实，重估的期权价值极大</b>——37 位分析师"强力买入"、平均目标价 340.9 万韩元（较现价 +127%）与市场价格之间的裂口，正是这场论战的实时报价。<sup class="tag">[Yahoo Finance 2026-07-28]</sup></p>
+
+    <div class="keybox">
+      <h3>合成判断</h3>
+      <ul>
+        <li>说"周期性已经减弱"——<b>有证据，但不充分</b>。下行保护（第一层）的增强是真实的、可验证的；需求与供给两端（第二层及 C3/C4）的周期生成机制仍然完整。</li>
+        <li>说"它还是纯周期股"——<b>同样不准确</b>。寡头化、LTA、技术壁垒、净现金是前六轮周期中不存在的变量，简单套用 2019/2023 的剧本属于另一种懒惰。</li>
+        <li>最诚实的表述：<b>它处于"周期股→成长股"蜕变的中途，且股价当前的崩塌正是市场对"蜕变能否完成"的重新定价过程。</b>答案不在今天的研报里，在 2027–2028 年下行期（若到来）的盈利底部形态里。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s7">
+    <div class="secno">SECTION 07</div>
+    <h2>情景推演（2026H2–2028）</h2>
+    <p class="src">以下概率为主观评估，用于表达不确定性结构，不构成预测；触发条件比概率本身更重要。</p>
+    <div class="scn">
+      <div class="card">
+        <h4>情景 A：超级周期延续</h4>
+        <div class="prob">~30%</div>
+        <ul class="tight">
+          <li>AI Capex 2027 年继续增长，HBM4/4E 供不应求延续</li>
+          <li>LTA 滚动续签，定价权固化</li>
+          <li>海力士年营业利润稳在 150 万亿₩+ 平台</li>
+          <li><b>含义：</b>成长股逻辑成立，估值重估（P/E 向 8–12x 迁移）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>情景 B：温和回落 / 高位平台</h4>
+        <div class="prob">~42%</div>
+        <ul class="tight">
+          <li>2027 年新产能（含 CXMT）释放，通用 DRAM 价格回落 20–40%</li>
+          <li>HBM 因壁垒维持溢价，LTA 缓冲收入</li>
+          <li>盈利自峰值腰斩但底部显著为正（远好于 2019/2023）</li>
+          <li><b>含义：</b>"周期性减弱的周期股"被证实；估值缓慢重估</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>情景 C：经典崩盘重演</h4>
+        <div class="prob">~28%</div>
+        <ul class="tight">
+          <li>AI Capex 增速骤降或超大客户集体去库存（2019 剧本）</li>
+          <li>产能集中释放撞上需求降速，现货价崩塌</li>
+          <li>LTA 遭重谈/递延，季度盈利再度转负</li>
+          <li><b>含义：</b>周期论全面证实；当前 -50% 只是第一幕</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s8">
+    <div class="secno">SECTION 08</div>
+    <h2>观测清单：让时间给出答案</h2>
+    <p>与其争论结论，不如约定检验指标。以下八项若持续向好，"蜕变"证据增强；若三项以上恶化，"周期"警报拉响：</p>
+    <ol class="tight">
+      <li><b>超大云厂资本开支指引</b>（微软/谷歌/亚马逊/Meta 季度指引中的 AI Capex 增速）——需求总闸门；</li>
+      <li><b>DRAM 合约价环比</b>——本轮利润是价格驱动，价格拐点即利润拐点；</li>
+      <li><b>供应商库存周数</b>——2025Q3 曾低至 3.3 周（2018 年顶部同等低位），回升即预警；</li>
+      <li><b>HBM4 实际份额</b>（TrendForce/Counterpoint 季度数据）——守住 45% 是蜕变底线；</li>
+      <li><b>LTA 披露质量</b>——数量、期限、是否含价格下限与照付不议（对照美光 SCA 口径）；</li>
+      <li><b>CXMT 产能爬坡与 HBM 良率</b>——通用 DRAM 的边际破坏者，其 HBM 落后 3–4 年是多方的重要护城河；</li>
+      <li><b>英伟达采购策略</b>——二供扶持力度、自研 ASIC 的 HBM 分配；</li>
+      <li><b>公司资本开支纪律</b>——管理层今日再提"CapEx Discipline"，若 2027 年开支失控则 S1/C3 天平反转。</li>
+    </ol>
+  </section>
+
+  <section id="s9">
+    <div class="secno">SECTION 09</div>
+    <h2>估值附录：市场正在如何给它定价</h2>
+    <table>
+      <tr><th>指标</th><th>数值</th><th>读法</th></tr>
+      <tr><td>股价（2026-07-28 收盘）</td><td>1,507,000 韩元（7/29 盘中约 148 万）</td><td>52 周区间 245,000 – 2,987,000</td></tr>
+      <tr><td>总市值</td><td>约 1,068 万亿韩元（约 7,600 亿美元）</td><td>5 月峰值时约 1 万亿美元，已蒸发约四分之一</td></tr>
+      <tr><td>远期 P/E</td><td>约 3.3x</td><td>典型"周期顶部"定价：市场假设当前利润不可持续</td></tr>
+      <tr><td>TTM P/S / EV/EBITDA</td><td>8.1x / 11.6x</td><td>与低 P/E 背离——反映利润率已被打到极端</td></tr>
+      <tr><td>PEG</td><td>0.37</td><td>若成长持续则严重低估；若利润见顶则指标失效</td></tr>
+      <tr><td>Beta</td><td>2.03</td><td>两倍于市场的波动，周期股的价格指纹</td></tr>
+      <tr><td>卖方一致预期</td><td>37 家"强力买入"，平均目标价 3,408,502 韩元（+127%）</td><td>卖方模型与市场价格之间的裂口 = 本报告论战的金额化表达</td></tr>
+      <tr><td>TTM ROE</td><td>约 61%</td><td>任何"低 P/E"都需与这个 ROE 的可持续性对读</td></tr>
+    </table>
+    <p class="src">数据来源：Yahoo Finance（000660.KS），2026-07-28；汇率按 1,400 ₩/$ 近似。</p>
+    <p>估值层面的辩证一目了然：<b>用周期股的框架，3.3x 远期 P/E 意味着"利润即将崩塌"，合理；用成长股的框架，61% ROE + 0.37 PEG 意味着"史诗级错杀"，也合理。</b>两种读法共用同一份数据，分歧只在第六节的第二、三层——这正是本报告拒绝替读者下二元结论的原因。</p>
+  </section>
+
+  <section id="s10">
+    <div class="secno">SECTION 10</div>
+    <h2>数据来源、方法论与免责声明</h2>
+    <h3>方法论</h3>
+    <ul class="tight">
+      <li>财务数据：以公司官方财报新闻稿（K-IFRS 初步值）为第一来源，并经 Yahoo Finance 财务报表交叉核实（2018–2025 年度、2025Q1–2026Q2 各季度均一致）；</li>
+      <li>行情与估值：Yahoo Finance（000660.KS，截至 2026-07-28）；</li>
+      <li>行业与份额：Counterpoint、TrendForce、SemiAnalysis、BofA、Goldman Sachs、UBS、Morgan Stanley 等经媒体报道转引，<b>凡非一手数据均标注"经××转引"</b>；</li>
+      <li>多空观点：并列呈现机构分歧（高盛/大摩/摩通的重估论 vs Franklin Templeton/Verdad 等的周期警示），<b>撰写前不采信任何一方结论</b>；</li>
+      <li>概率判断：标注为主观评估；所有前瞻性表述均给出可证伪条件。</li>
+    </ul>
+    <h3>主要来源（节选）</h3>
+    <ul class="tight" style="font-size:13px">
+      <li>SK hynix 2Q26/1Q26/FY25/FY24/FY21/FY19 财报新闻稿（news.skhynix.com / PRNewswire，2020-01 至 2026-07-29）</li>
+      <li>Yahoo Finance 股票数据接口（000660.KS 行情、年度利润表，2026-07-28 提取）</li>
+      <li>SK hynix Newsroom《2026 Market Outlook: HBM-Led Memory Supercycle》（2026-01-05，含 Counterpoint/Goldman/UBS/BofA 引述）</li>
+      <li>Korea JoongAng Daily / Yonhap / Korea Herald（FY25 业绩、现金与地区结构，2026-01/03）</li>
+      <li>AJP（2025 年美国收入 68.9%、英伟达占 23.9%，2026-03-17）</li>
+      <li>SemiAnalysis 长鑫存储报告（经 ZAKER/搜狐转述，2026-06-25）；财新（2026-01-20）</li>
+      <li>Goldman Sachs / Morgan Stanley / JPMorgan 存储重估论（经富途新闻 2026-06-01/05-30）</li>
+      <li>Franklin Templeton 周期风险警示（经 CryptoBriefing，2026-07-18）</li>
+      <li>UncoverAlpha《Every Memory Cycle Ends the Same》（2026-03-12）；Chiplog（2026-05-31）；ax0x（2026-05-29）——周期史数据</li>
+      <li>SiliconAnalysts HBM 认证编年（2026-06/07）；SamMobile（2025-10-31）；TweakTown（2025-03-30）</li>
+      <li>TradingKey Q2 前瞻含一致预期与 ADR 溢价讨论（2026-07-27）；华尔街见闻（2026-07-27）</li>
+    </ul>
+    <div class="disc">
+      <b>免责声明：</b>本报告仅为基于公开信息的研究分析，不构成投资建议、要约或收益承诺。SK hynix 季度财务为审计前初步值（K-IFRS），后续可能调整。第三方预测（份额、市场规模、目标价）仅为原作者观点。投资有风险，决策需独立。报告撰写：Kimi Work AI 研究助手；发布日期：2026 年 7 月 29 日。
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    SK海力士：周期股，还是正在蜕变的成长股？ · 辩证式深度研报 · 2026-07-29 · 数据均注明来源，欢迎核查与反驳
+  </div>
+</footer>
+
+<script>
+const navy='#0e2a47', gold='#b98a1d', red='#b03a2e', green='#1e7d4f', grey='#8a94a0';
+function mk(id,opt){const el=document.getElementById(id);if(!el||typeof echarts==='undefined')return;const c=echarts.init(el);c.setOption(opt);window.addEventListener('resize',()=>c.resize());}
+
+// 图1 季度
+mk('c1',{
+  tooltip:{trigger:'axis'},
+  legend:{data:['营收','营业利润','营业利润率'],bottom:0},
+  grid:{left:60,right:56,top:36,bottom:56},
+  xAxis:{type:'category',data:['2018','2019','2020','2021','2022','2023','2024','2025','2026H1']},
+  yAxis:[{type:'value',name:'万亿韩元'},{type:'value',name:'利润率%',max:100,min:-40}],
+  series:[
+    {name:'营收',type:'bar',data:[40.4,27.0,31.9,43.0,44.6,32.8,66.2,97.1,131.9],itemStyle:{color:navy},barMaxWidth:34},
+    {name:'营业利润',type:'bar',data:[20.8,2.7,5.0,12.4,6.8,-7.7,23.5,47.2,98.2],itemStyle:{color:p=>(p.value<0?red:gold)},barMaxWidth:34},
+    {name:'营业利润率',type:'line',yAxisIndex:1,data:[52,10,16,29,15,-24,35,49,74],lineStyle:{color:red,width:2},itemStyle:{color:red},symbolSize:7}
+  ]
+});
+
+// 图2 年度
+mk('c2',{
+  tooltip:{trigger:'axis'},
+  legend:{data:['营收','营业利润','营业利润率'],bottom:0},
+  grid:{left:60,right:56,top:36,bottom:56},
+  xAxis:{type:'category',data:["Q1'25","Q2'25","Q3'25","Q4'25","Q1'26","Q2'26"]},
+  yAxis:[{type:'value',name:'万亿韩元'},{type:'value',name:'利润率%',max:90}],
+  series:[
+    {name:'营收',type:'bar',data:[17.6,22.2,24.4,32.8,52.6,79.3],itemStyle:{color:navy},barMaxWidth:36},
+    {name:'营业利润',type:'bar',data:[7.4,9.2,11.4,19.2,37.6,60.5],itemStyle:{color:gold},barMaxWidth:36},
+    {name:'营业利润率',type:'line',yAxisIndex:1,data:[42,41,47,58,72,76],lineStyle:{color:red,width:2},itemStyle:{color:red},symbolSize:7}
+  ]
+});
+
+// 图3 股价
+const pd=["2025-07-27","2025-08-03","2025-08-10","2025-08-17","2025-08-24","2025-08-31","2025-09-07","2025-09-14","2025-09-21","2025-09-28","2025-10-05","2025-10-12","2025-10-19","2025-10-26","2025-11-02","2025-11-09","2025-11-16","2025-11-23","2025-11-30","2025-12-07","2025-12-14","2025-12-21","2025-12-28","2026-01-04","2026-01-11","2026-01-18","2026-01-25","2026-02-01","2026-02-08","2026-02-15","2026-02-22","2026-03-01","2026-03-08","2026-03-15","2026-03-22","2026-03-29","2026-04-05","2026-04-12","2026-04-19","2026-04-26","2026-05-03","2026-05-10","2026-05-17","2026-05-24","2026-05-31","2026-06-07","2026-06-14","2026-06-21","2026-06-28","2026-07-05","2026-07-12","2026-07-19","2026-07-26"];
+const pc=[256926,255433,275349,249956,268268,272755,327606,354532,335584,394423,426835,464232,508611,557478,578421,558475,519581,528935,542907,569853,545901,597797,675640,742506,754481,765459,907174,837315,878232,947094,1060823,923846,909848,1006832,932844,875854,1026828,1127811,1221796,1285785,1685718,1818696,1940676,2333000,2070000,2150000,2764000,2673000,2425000,2180000,1842000,1759000,1501000];
+mk('c3',{
+  tooltip:{trigger:'axis',valueFormatter:v=>(+v).toLocaleString()+' ₩'},
+  grid:{left:80,right:30,top:40,bottom:40},
+  xAxis:{type:'category',data:pd,boundaryGap:false},
+  yAxis:{type:'value',name:'韩元/股',axisLabel:{formatter:v=>(v/10000)+'万'}},
+  series:[{
+    type:'line',data:pc,symbol:'none',lineStyle:{color:navy,width:2},
+    areaStyle:{color:{type:'linear',x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:'rgba(14,42,71,0.35)'},{offset:1,color:'rgba(14,42,71,0.02)'}]}},
+    markPoint:{data:[
+      {coord:['2025-07-27',256926],value:'≈25.7万',itemStyle:{color:grey},label:{fontSize:11}},
+      {coord:['2026-06-14',2764000],value:'峰值 298.7万',itemStyle:{color:red},label:{fontSize:11,offset:[0,-6]}},
+      {coord:['2026-07-26',1501000],value:'150.1万 (-50%)',itemStyle:{color:green},label:{fontSize:11,offset:[0,14]}}
+    ]}
+  }]
+});
+</script>
+</body>
+</html>
